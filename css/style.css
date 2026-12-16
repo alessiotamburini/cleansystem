@@ -227,3 +227,9 @@ h2{font-size:clamp(2.2rem,1.4rem + 3vw,4.2rem)}
   .barra.visibile{translate:0 0}
   .barra a{min-height:52px;border-radius:99px;font:700 1rem var(--testo)}
 }
+
+.avviso{position:fixed;left:.8rem;bottom:.8rem;z-index:30;display:flex;align-items:center;gap:1rem;width:min(31rem,100% - 1.6rem);padding:.9rem .9rem .9rem 1.2rem;background:#fff;color:var(--notte);border:1px solid #14260b1f;border-radius:22px;box-shadow:0 18px 44px -16px #14260b66;font-size:.86rem;line-height:1.45}
+.avviso button{flex:none;min-height:44px;padding:0 1.1rem;border:0;border-radius:99px;background:var(--notte);color:#fff;font-weight:700}
+@media (max-width:600px){.barra.visibile~.avviso{bottom:5.4rem}}
+.legale ul{margin:0 0 .8rem 1.2rem}
+.legale li{margin-bottom:.4rem}

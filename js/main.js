@@ -146,4 +146,19 @@
   addEventListener('scroll', scorri, { passive: true });
   addEventListener('resize', scorri);
   scorri();
+
+  /* ---------- avviso cookie (solo informativo: non ci sono cookie da accettare) ---------- */
+  let letto = false;
+  try { letto = localStorage.getItem('cs_avviso') === '1'; } catch {}
+  if (!letto) {
+    const avviso = document.createElement('aside');
+    avviso.className = 'avviso';
+    avviso.setAttribute('aria-label', 'Avviso cookie');
+    avviso.innerHTML = '<p>Niente cookie di profilazione né statistiche: solo il necessario per far funzionare il sito. <a href="cookie.html">Cookie policy</a></p><button type="button">Ho capito</button>';
+    $('button', avviso).addEventListener('click', () => {
+      try { localStorage.setItem('cs_avviso', '1'); } catch {}
+      avviso.remove();
+    });
+    document.body.append(avviso);
+  }
 })();
