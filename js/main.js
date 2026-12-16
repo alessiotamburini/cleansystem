@@ -4,111 +4,62 @@
   const EMAIL = 'battagliagiusy74@yahoo.it';
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const fermo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- barra, menu, avanzamento lettura ---------- */
-  const menu = $('#menu'), apri = $('#apri'), lettura = $('#lettura'), barra = $('#barra');
-  const chiudi = () => { menu.classList.remove('aperto'); apri.setAttribute('aria-expanded', 'false'); };
-  apri.addEventListener('click', () => apri.setAttribute('aria-expanded', menu.classList.toggle('aperto')));
-  document.addEventListener('click', e => { if (!apri.contains(e.target)) chiudi(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') chiudi(); });
-
-  let moduloInVista = false;
-  function scorri() {
-    const max = document.documentElement.scrollHeight - innerHeight;
-    lettura.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
-    barra.classList.toggle('visibile', scrollY > 520 && !moduloInVista);
-  }
-  addEventListener('scroll', scorri, { passive: true });
-  new IntersectionObserver(([e]) => { moduloInVista = e.isIntersecting; scorri(); }).observe($('.modulo'));
-
-  const corrente = new IntersectionObserver(voci => voci.forEach(({ isIntersecting, target }) => {
-    $(`a[href="#${target.id}"]`, menu)?.classList.toggle('qui', isIntersecting);
-  }), { rootMargin: '-45% 0px -50% 0px' });
-  $$('main section[id]').forEach(s => corrente.observe(s));
-
-  /* ---------- la lista da spuntare ---------- */
-  const LISTE = {
-    condominio: ['Scale e pianerottoli', 'Corrimano e ringhiere', 'Vetri del portone', 'Androne e angoli'],
-    bnb: ['Bagno e sanitari', 'Letti', 'Cucina', 'Pavimenti e sotto i mobili'],
-    ufficio: ['Bagni', 'Zona caffè', 'Scrivanie', 'Pavimenti e cestini'],
-  };
-  const registro = $('#registro'), voci = $('#voci');
-  function conta() {
-    const tutte = $$('input', voci), fatte = tutte.filter(i => i.checked).length;
-    $('#riempi').style.width = `${fatte / tutte.length * 100}%`;
-    const finito = fatte === tutte.length;
-    registro.classList.toggle('completa', finito);
-    $('#stato').textContent = finito ? 'Così lo lasciamo noi.' : fatte ? `${fatte} di ${tutte.length}` : 'Tocca le voci per spuntarle';
-  }
-  voci.addEventListener('change', conta);
-  $$('[data-lista]').forEach(b => b.addEventListener('click', () => {
-    $$('[data-lista]').forEach(x => x.setAttribute('aria-pressed', x === b));
-    voci.replaceChildren(...LISTE[b.dataset.lista].map(testo => {
-      const li = document.createElement('li');
-      li.innerHTML = '<label><input type="checkbox"><span></span></label>';
-      $('span', li).textContent = testo;
-      return li;
-    }));
-    conta();
-  }));
-
-  /* ---------- modulo in due passi ---------- */
-  const modulo = $('#modulo'), esito = $('#esito'), invia = $('#invia'), errore = $('#errore');
+  /* ---------- la richiesta ---------- */
+  const modulo = $('#modulo'), esito = $('#esito'), invia = $('#invia'), whatsapp = $('#whatsapp');
   const campi = modulo.elements;
-  const passo1 = $('#passo1'), passo2 = $('#passo2');
-  let passo = 1;
+  const cosa = campi['Cosa pulire'];
 
-  function vai(n, focus) {
-    passo = n;
-    passo1.hidden = n !== 1;
-    passo2.hidden = n !== 2;
-    $('#passo-n').textContent = `Passo ${n} di 2`;
-    $('#linea').style.width = n === 1 ? '50%' : '100%';
-    errore.textContent = '';
-    if (focus) $('input', n === 1 ? passo1 : passo2).focus({ preventScroll: true });
+  // le tendine si allargano quanto la scelta fatta
+  const righello = document.createElement('canvas').getContext('2d');
+  function misura(sel) {
+    const stile = getComputedStyle(sel);
+    righello.font = `700 ${stile.fontSize} ${stile.fontFamily}`;
+    sel.style.width = `${righello.measureText(sel.options[sel.selectedIndex].text).width + 52}px`;
   }
-  const scelta = () => modulo.querySelector('input[name="Cosa pulire"]:checked');
-  function avanti() {
-    if (!scelta()) { errore.textContent = 'Scegli cosa c\'è da pulire.'; return; }
-    vai(2, true);
-  }
-  vai(1);
-  $('#vai').addEventListener('click', avanti);
-  $('#indietro').addEventListener('click', () => vai(1, true));
-  // con il dito o il mouse si passa avanti da soli; da tastiera si usa il pulsante
-  passo1.addEventListener('click', e => {
-    if (e.target.name === 'Cosa pulire' && e.detail > 0) setTimeout(() => vai(2), 180);
-  });
-
-  // dai casi qui sopra si arriva al modulo già compilato
-  $$('[data-cosa]').forEach(a => a.addEventListener('click', () => {
-    esito.hidden = true; modulo.hidden = false;
-    modulo.querySelector(`input[name="Cosa pulire"][value="${a.dataset.cosa}"]`).checked = true;
-    vai(2);
-  }));
+  const misuraTutte = () => $$('.frase select').forEach(misura);
 
   function messaggio() {
     const righe = [
-      scelta() && `Cosa pulire: ${scelta().value}`,
+      cosa.value && `Cosa pulire: ${cosa.value}`,
       campi.Paese.value && `Paese: ${campi.Paese.value}`,
-      campi.Messaggio.value.trim() && `Note: ${campi.Messaggio.value.trim()}`,
       [campi.Nome.value.trim(), campi.Telefono.value.trim()].filter(Boolean).join(', '),
     ];
     return ['Ciao Giusy, vorrei un preventivo.', ...righe.filter(Boolean)].join('\n');
   }
+  function aggiorna() {
+    misuraTutte();
+    whatsapp.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(messaggio())}`;
+  }
+  modulo.addEventListener('input', e => { e.target.classList.remove('manca'); aggiorna(); });
+  modulo.addEventListener('invalid', e => e.target.classList.add('manca'), true);
+  addEventListener('resize', misuraTutte);
+  document.fonts.ready.then(misuraTutte);
+  aggiorna();
+
+  // servizi e paesi compilano la frase
+  function compila(campo, valore) {
+    esito.hidden = true; modulo.hidden = false;
+    campo.value = valore;
+    campo.classList.remove('manca');
+    aggiorna();
+  }
+  $$('[data-cosa]').forEach(a => a.addEventListener('click', () => compila(cosa, a.dataset.cosa)));
+  $$('[data-paese]').forEach(a => a.addEventListener('click', () => compila(campi.Paese, a.dataset.paese)));
 
   function mostra(titolo, testo, links = []) {
-    const h = document.createElement('h3'), p = document.createElement('p');
+    const h = document.createElement('h2'), p = document.createElement('p');
     h.textContent = titolo;
     p.textContent = testo;
     esito.replaceChildren(h, p);
-    links.forEach(([nome, href, classe]) => {
+    links.forEach(([nome, href]) => {
       const a = document.createElement('a');
-      a.className = `btn ${classe}`; a.href = href; a.textContent = nome; a.target = '_blank'; a.rel = 'noopener';
+      a.className = 'tasto'; a.href = href; a.textContent = nome; a.target = '_blank'; a.rel = 'noopener';
       esito.append(a);
     });
     const torna = document.createElement('button');
-    torna.type = 'button'; torna.className = 'indietro'; torna.textContent = 'Torna al modulo';
+    torna.type = 'button'; torna.className = 'torna'; torna.textContent = 'Torna al modulo';
     torna.addEventListener('click', () => { esito.hidden = true; modulo.hidden = false; });
     esito.append(torna);
     modulo.hidden = true;
@@ -118,7 +69,6 @@
 
   modulo.addEventListener('submit', async e => {
     e.preventDefault();
-    if (passo === 1) return avanti();
     if (campi._honey.value) return;
     const dati = Object.fromEntries(new FormData(modulo));
     dati._subject = `Richiesta dal sito: ${dati['Cosa pulire']} a ${dati.Paese} (${dati.Nome})`;
@@ -133,18 +83,67 @@
       });
       const risposta = await r.json();
       if (!r.ok || String(risposta.success) !== 'true') throw new Error(risposta.message);
-      mostra('Richiesta inviata', `Grazie ${dati.Nome.trim()}. Ti richiamo al ${dati.Telefono.trim()} entro 24 ore.`);
+      mostra('Arrivata!', `Grazie ${dati.Nome.trim()}. Ti richiamo al ${dati.Telefono.trim()} entro 24 ore.`);
       modulo.reset();
-      vai(1);
+      aggiorna();
     } catch {
-      mostra('La richiesta non è partita', 'Mandala in un altro modo, è già scritta. Oppure chiamami al 334 302 1685.', [
-        ['Manda con la tua email', `mailto:${EMAIL}?subject=${encodeURIComponent(dati._subject)}&body=${encodeURIComponent(messaggio())}`, 'btn-primo'],
-        ['Manda su WhatsApp', `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(messaggio())}`, 'btn-vuoto'],
+      mostra('Non è partita', 'Mandala in un altro modo, è già scritta. Oppure chiamami al 334 302 1685.', [
+        ['Manda su WhatsApp', `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(messaggio())}`],
+        ['Manda con la tua email', `mailto:${EMAIL}?subject=${encodeURIComponent(dati._subject)}&body=${encodeURIComponent(messaggio())}`],
       ]);
     } finally {
       invia.disabled = false;
-      invia.textContent = 'Invia la richiesta';
+      invia.textContent = 'Fatti richiamare';
     }
   });
+
+  /* ---------- animazioni allo scorrimento ---------- */
+  const citazione = $('#citazione');
+  const parole = citazione.textContent.split(' ').map((testo, i, tutte) => {
+    const s = document.createElement('span');
+    s.textContent = testo;
+    if (i >= tutte.length - 2) s.className = 'forte';
+    return s;
+  });
+  citazione.replaceChildren(...parole.flatMap(s => [s, ' ']));
+
+  function conta(el) {
+    const fine = +el.dataset.conta, inizio = performance.now();
+    (function passo(ora) {
+      const q = Math.min(1, Math.max(0, (ora - inizio) / 1200));
+      el.textContent = Math.round(fine * (1 - (1 - q) ** 3));
+      if (q < 1) requestAnimationFrame(passo);
+    })(inizio);
+  }
+
+  const vista = new IntersectionObserver(voci => voci.forEach(({ isIntersecting, target }) => {
+    if (!isIntersecting) return;
+    target.classList.add('dentro');
+    if (!fermo) $$('[data-conta]', target).forEach(conta);
+    vista.unobserve(target);
+  }), { threshold: .2 });
+  $$('.chiavi h2, .chiavi ul, .servizi article > *, .altre figure, .percorso li, .paesi li, .finale > *').forEach((el, i) => {
+    el.classList.add('sorge');
+    el.style.transitionDelay = `${(i % 4) * 70}ms`;
+    vista.observe(el);
+  });
+
+  const passi = $('#passi'), barra = $('#barra'), richiesta = $('#richiesta');
+  function scorri() {
+    const h = innerHeight;
+    const c = citazione.getBoundingClientRect();
+    const letto = fermo ? 1 : (h * .85 - c.top) / (c.height + h * .25);
+    parole.forEach((s, i) => s.classList.toggle('acceso', i / parole.length < letto));
+
+    const p = passi.getBoundingClientRect();
+    passi.style.setProperty('--fatto', Math.min(1, Math.max(0, (h * .7 - p.top) / p.height)));
+    $$('li', passi).forEach(li => li.classList.toggle('preso', li.getBoundingClientRect().top < h * .7));
+
+    // la barra sul telefono compare quando il modulo è fuori vista
+    const m = richiesta.getBoundingClientRect();
+    barra.classList.toggle('visibile', m.bottom < 0 || m.top > h);
+  }
+  addEventListener('scroll', scorri, { passive: true });
+  addEventListener('resize', scorri);
   scorri();
 })();

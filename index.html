@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Clean System | Impresa di pulizie a Vignola e Marano sul Panaro</title>
-<meta name="description" content="Pulizie di condomini, B&B e uffici, sgrossi e pulizie grandi a Vignola, Marano sul Panaro, Spilamberto, Savignano, Formica e Guiglia. Sopralluogo e preventivo gratuiti. Giusy: 334 302 1685.">
-<meta name="theme-color" content="#f4f3ee">
+<meta name="description" content="Pulizie di condomini, B&B e uffici, sgrossi e pulizie grandi a Vignola, Marano sul Panaro, Spilamberto, Savignano sul Panaro, Formica e Guiglia. Sopralluogo e preventivo gratuiti. Giusy: 334 302 1685.">
+<meta name="theme-color" content="#14260b">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
 <meta property="og:title" content="Clean System, impresa di pulizie">
@@ -18,8 +18,8 @@
 <link rel="icon" type="image/png" href="assets/icona.png">
 <link rel="apple-touch-icon" href="assets/icona.png">
 <link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
-<link rel="stylesheet" href="https://fonts.bunny.net/css?family=bricolage-grotesque:600,700|plus-jakarta-sans:400,500,600,700|caveat:600&display=swap">
-<link rel="stylesheet" href="css/style.css?v=5">
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=anton:400|instrument-sans:400,500,600,700&display=swap">
+<link rel="stylesheet" href="css/style.css?v=6">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
 {
@@ -39,238 +39,160 @@
 </head>
 <body>
 <a class="salta" href="#contenuto">Vai al contenuto</a>
-<div class="lettura" id="lettura" aria-hidden="true"></div>
 
 <header class="testa">
-  <div class="pillola glass">
-    <a class="marchio" href="#contenuto">
-      <img src="assets/simbolo.png" alt="" width="347" height="133">
-      <span>Clean System</span>
-    </a>
-    <nav id="menu" aria-label="Sezioni">
-      <a href="#servizi">Cosa puliamo</a>
-      <a href="#giusy">Chi sono</a>
-      <a href="#recensioni">Recensioni</a>
-      <a href="#domande">Domande</a>
-    </nav>
-    <a class="btn btn-primo cta" href="#preventivo">Preventivo gratis</a>
-    <button type="button" class="apri" id="apri" aria-controls="menu" aria-expanded="false">Menu</button>
-  </div>
+  <a class="marchio" href="#contenuto"><img src="assets/logo-chiaro.png" alt="Clean System, impresa di pulizie"></a>
+  <p>Impresa di pulizie<br>Vignola, Marano e dintorni</p>
+  <a class="chiama" href="tel:+393343021685"><small>Chiama Giusy</small>334 302 1685</a>
 </header>
 
 <main id="contenuto">
 
-<section class="hero">
-  <div class="wrap hero-in">
-    <div>
-      <p class="sopra">Impresa di pulizie a Marano sul Panaro, Vignola e dintorni</p>
-      <h1>Se serve un'ora in più, <em>restiamo.</em></h1>
-      <p class="guida">Puliamo condomini, B&amp;B e uffici e facciamo sgrossi. Sono Giusy: parli direttamente con me, dalla prima telefonata al lavoro finito.</p>
-      <div class="azioni">
-        <a class="btn btn-primo" href="#preventivo">Chiedi il preventivo gratis <span aria-hidden="true">→</span></a>
-        <a class="btn btn-vuoto" href="tel:+393343021685">334 302 1685</a>
+<section class="apertura">
+  <h1 class="lavata">
+    <span>Se serve un'ora</span>
+    <span>in più,</span>
+    <span class="lime">restiamo.</span>
+  </h1>
+  <p class="sotto">Condomini, B&amp;B, uffici e sgrossi. <strong>Sopralluogo e preventivo gratis</strong>, risposta entro 24 ore.</p>
+
+  <div class="richiesta" id="richiesta">
+    <form id="modulo" action="https://formsubmit.co/battagliagiusy74@yahoo.it" method="POST">
+      <input type="hidden" name="_subject" value="Richiesta dal sito Clean System">
+      <input type="hidden" name="_template" value="table">
+      <input type="text" name="_honey" class="trappola" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <h2>Completa la frase, ti richiamo io</h2>
+      <p class="frase">
+        <span>Ciao Giusy, sono</span>
+        <input type="text" name="Nome" aria-label="Il tuo nome" placeholder="il tuo nome" autocomplete="name" required>
+        <span>e ho da pulire</span>
+        <select name="Cosa pulire" aria-label="Cosa c'è da pulire" required>
+          <option value="">cosa?</option>
+          <option value="Condominio">un condominio</option>
+          <option value="B&amp;B">un B&amp;B</option>
+          <option value="Ufficio">un ufficio</option>
+          <option value="Sgrosso">uno sgrosso</option>
+          <option value="Pulizia grande">una pulizia grande</option>
+          <option value="Altro">qualcos'altro</option>
+        </select>
+        <span>a</span>
+        <select name="Paese" aria-label="In che paese" required>
+          <option value="">quale paese?</option>
+          <option>Vignola</option><option>Marano sul Panaro</option><option>Spilamberto</option><option>Savignano sul Panaro</option><option>Formica</option><option>Guiglia</option><option value="Altro comune">un altro comune</option>
+        </select>
+        <span>Richiamami al</span>
+        <input type="tel" name="Telefono" aria-label="Il tuo telefono" placeholder="il tuo numero" autocomplete="tel" inputmode="tel" pattern="[0-9 +\(\)\.\-]{8,20}" title="Scrivi un numero di telefono completo" required>
+      </p>
+      <label class="consenso"><input type="checkbox" name="Privacy" value="accettata" required><span>Ho letto l'<a href="privacy.html" target="_blank">informativa privacy</a></span></label>
+      <div class="invio">
+        <button type="submit" class="tasto" id="invia">Fatti richiamare</button>
+        <a id="whatsapp" href="https://wa.me/393343021685?text=Ciao%20Giusy%2C%20vorrei%20un%20preventivo." target="_blank" rel="noopener">o manda su WhatsApp</a>
       </div>
-      <p class="nota-sotto">Sopralluogo gratuito, e ti rispondo entro 24 ore.</p>
-    </div>
-
-    <div class="scheda-zona">
-      <div class="registro carta" id="registro">
-        <div class="registro-testa">
-          <img src="assets/simbolo.png" alt="" width="347" height="133">
-          <p>La lista delle pulizie</p>
-        </div>
-        <div class="linguette" role="group" aria-label="Scegli il tipo di posto">
-          <button type="button" data-lista="condominio" aria-pressed="true">Condominio</button>
-          <button type="button" data-lista="bnb" aria-pressed="false">B&amp;B</button>
-          <button type="button" data-lista="ufficio" aria-pressed="false">Ufficio</button>
-        </div>
-        <ul id="voci">
-          <li><label><input type="checkbox"><span>Scale e pianerottoli</span></label></li>
-          <li><label><input type="checkbox"><span>Corrimano e ringhiere</span></label></li>
-          <li><label><input type="checkbox"><span>Vetri del portone</span></label></li>
-          <li><label><input type="checkbox"><span>Androne e angoli</span></label></li>
-        </ul>
-        <div class="avanti-barra" aria-hidden="true"><span id="riempi"></span></div>
-        <p class="stato" id="stato" aria-live="polite">Tocca le voci per spuntarle</p>
-        <p class="timbro" id="timbro" aria-hidden="true">Fatto<small>per bene</small></p>
-      </div>
-      <p class="mano">prova: spuntale tutte</p>
-    </div>
+    </form>
+    <div class="esito" id="esito" role="status" tabindex="-1" hidden></div>
   </div>
 </section>
 
-<section class="numeri">
-  <div class="wrap numeri-in">
-    <p class="numeri-testo">Dall'inizio del 2025 ci hanno dato le chiavi di</p>
-    <p class="numero carta"><strong>25+</strong>condomini</p>
-    <p class="numero carta"><strong>7+</strong>B&amp;B</p>
-    <p class="numero carta"><strong>5+</strong>uffici</p>
+<div class="nastro" aria-hidden="true">
+  <div>
+    <p><span>25+ condomini</span><span>7+ B&amp;B</span><span>5+ uffici</span><span>Sopralluogo gratis</span><span>Dal 2025</span></p>
+    <p><span>25+ condomini</span><span>7+ B&amp;B</span><span>5+ uffici</span><span>Sopralluogo gratis</span><span>Dal 2025</span></p>
   </div>
+</div>
+
+<section class="chiavi">
+  <h2>Ci hanno già lasciato le chiavi</h2>
+  <ul>
+    <li><strong><span data-conta="25">25</span>+</strong>condomini</li>
+    <li><strong><span data-conta="7">7</span>+</strong>B&amp;B</li>
+    <li><strong><span data-conta="5">5</span>+</strong>uffici</li>
+  </ul>
 </section>
 
-<section class="sezione" id="servizi">
-  <div class="wrap due">
-    <div class="titolo">
-      <h2>Ti è mai capitato di pensarlo?</h2>
-      <p>Apri quella che ti riguarda e leggi cosa facciamo.</p>
-    </div>
-    <div class="casi">
-      <details class="carta" name="caso" open>
-        <summary>«Le scale del condominio sono pulite solo in mezzo.»</summary>
-        <div><p>Puliamo anche quello che si salta quando si va di fretta: angoli, corrimano, battiscopa e vetri del portone. Il giro è fisso e concordato con l'amministratore o con i condòmini.</p>
-        <a href="#preventivo" data-cosa="Condominio">Preventivo per il condominio →</a></div>
-      </details>
-      <details class="carta" name="caso">
-        <summary>«L'ospite arriva alle tre e la camera non è pronta.»</summary>
-        <div><p>Sistemiamo il B&amp;B tra un ospite e l'altro: bagno, letti, cucina e pavimenti. Veniamo anche il sabato e la domenica.</p>
-        <a href="#preventivo" data-cosa="B&amp;B">Preventivo per il B&amp;B →</a></div>
-      </details>
-      <details class="carta" name="caso">
-        <summary>«In ufficio il bagno e la zona caffè li evitiamo tutti.»</summary>
-        <div><p>Bagni, zona caffè, scrivanie e pavimenti, nell'orario che dà meno fastidio a chi lavora.</p>
-        <a href="#preventivo" data-cosa="Ufficio">Preventivo per l'ufficio →</a></div>
-      </details>
-      <details class="carta" name="caso">
-        <summary>«Abbiamo finito i lavori e c'è polvere dappertutto.»</summary>
-        <div><p>Facciamo lo sgrosso e la pulizia a fondo, anche una volta sola: dopo un cantiere, prima di un trasloco o in un posto fermo da tempo.</p>
-        <a href="#preventivo" data-cosa="Sgrosso">Preventivo per lo sgrosso →</a></div>
-      </details>
-    </div>
-  </div>
+<section class="servizi" id="servizi" aria-label="Cosa puliamo">
+  <article class="s1">
+    <p class="chi">Amministratori e condòmini</p>
+    <h2>Condomini</h2>
+    <p>Scale, pianerottoli, corrimano, androne e vetri del portone. Anche gli angoli, con un giro fisso concordato.</p>
+    <a href="#richiesta" data-cosa="Condominio">Preventivo per il condominio</a>
+  </article>
+  <article class="s2">
+    <p class="chi">Chi affitta a turisti e ospiti</p>
+    <h2>B&amp;B</h2>
+    <p>Bagno, letti, cucina e pavimenti tra un ospite e l'altro. Veniamo anche il sabato e la domenica.</p>
+    <a href="#richiesta" data-cosa="B&amp;B">Preventivo per il B&amp;B</a>
+  </article>
+  <article class="s3">
+    <p class="chi">Studi, negozi e aziende</p>
+    <h2>Uffici</h2>
+    <p>Bagni, zona caffè, scrivanie e pavimenti, nell'orario che dà meno fastidio a chi lavora.</p>
+    <a href="#richiesta" data-cosa="Ufficio">Preventivo per l'ufficio</a>
+  </article>
+  <article class="s4">
+    <p class="chi">Dopo lavori e traslochi</p>
+    <h2>Sgrossi</h2>
+    <p>Polvere di cantiere, posti fermi da tempo, case da consegnare. Pulizie a fondo, anche una volta sola.</p>
+    <a href="#richiesta" data-cosa="Sgrosso">Preventivo per lo sgrosso</a>
+  </article>
 </section>
 
-<section class="sezione" id="giusy">
-  <div class="wrap due">
-    <div class="titolo">
-      <h2>Ciao, sono <em>Giusy</em></h2>
-      <p>Abito a Marano sul Panaro e ho aperto Clean System all'inizio del 2025. Con me lavorano diverse persone che alla pulizia ci tengono davvero.</p>
-      <p>Non mi piace il lavoro lasciato al caso. Preferisco restare di più e consegnarlo fatto bene.</p>
-    </div>
-    <div>
-      <h3>Come lavoriamo</h3>
-      <ol class="passi">
-        <li><strong>Ci sentiamo</strong>Mi chiami o mi scrivi e mi racconti cosa c'è da pulire.</li>
-        <li><strong>Vengo a vedere</strong>Il sopralluogo è gratis e senza impegno.</li>
-        <li><strong>Ti do il preventivo</strong>Gratuito. Decidi con calma.</li>
-        <li><strong>Puliamo</strong>Nei giorni che abbiamo scelto insieme.</li>
-      </ol>
-    </div>
+<section class="voce" aria-label="Recensioni">
+  <figure>
+    <blockquote><p id="citazione">«Persone davvero fantastiche. Giusy è davvero fantastica, si preoccupa sempre ed è super in gamba. Pulizia straordinaria.»</p></blockquote>
+    <figcaption>Laura, cliente di Clean System</figcaption>
+  </figure>
+  <div class="altre">
+    <figure><p class="stelle" role="img" aria-label="4 stelle su 5">★★★★☆</p><blockquote><p>«Serietà e professionalità, molto precisi e puntuali con le tempistiche concordate. Esperienza positiva.»</p></blockquote><figcaption>Eleonora R., su Google</figcaption></figure>
+    <figure><p class="stelle" role="img" aria-label="5 stelle su 5">★★★★★</p><blockquote><p>«Persona seria ed affidabile.»</p></blockquote><figcaption>Patrizia R., su Google</figcaption></figure>
   </div>
+  <p><a href="https://www.google.com/maps/place/Clean+System/data=!4m7!3m6!1s0x2da9945beba5558d:0xb1a5ed460e302fa4!8m2!3d44.4642233!4d10.9737325!16s%2Fg%2F11ypgbrtxj" target="_blank" rel="noopener">Vedi la scheda su Google</a></p>
 </section>
 
-<section class="sezione" id="recensioni">
-  <div class="wrap">
-    <figure class="recensione carta">
-      <blockquote><p>«Persone davvero fantastiche. Giusy è davvero fantastica, si preoccupa sempre ed è super in gamba. <em>Pulizia straordinaria.</em>»</p></blockquote>
-      <figcaption><span aria-hidden="true">L</span><strong>Laura</strong>cliente di Clean System</figcaption>
-    </figure>
-    <div class="altre">
-      <figure><p class="stelle" role="img" aria-label="4 stelle su 5">★★★★<span>★</span></p><blockquote><p>«Serietà e professionalità, molto precisi e puntuali con le tempistiche concordate. Esperienza positiva.»</p></blockquote><figcaption>Eleonora R., su Google</figcaption></figure>
-      <figure><p class="stelle" role="img" aria-label="5 stelle su 5">★★★★★</p><blockquote><p>«Persona seria ed affidabile.»</p></blockquote><figcaption>Patrizia R., su Google</figcaption></figure>
-    </div>
-    <p class="centro"><a href="https://www.google.com/maps/place/Clean+System/data=!4m7!3m6!1s0x2da9945beba5558d:0xb1a5ed460e302fa4!8m2!3d44.4642233!4d10.9737325!16s%2Fg%2F11ypgbrtxj" target="_blank" rel="noopener">Vedi la scheda su Google</a></p>
+<section class="percorso">
+  <div class="percorso-testo">
+    <h2>Con chi parli</h2>
+    <p>Sono Giusy, abito a Marano sul Panaro e ho aperto Clean System all'inizio del 2025. Con me lavorano diverse persone che alla pulizia ci tengono davvero: preferiamo restare di più che lasciare il lavoro a metà.</p>
   </div>
+  <ol id="passi">
+    <li><strong>Mi lasci il numero</strong>Ti richiamo entro 24 ore.</li>
+    <li><strong>Vengo a vedere</strong>Sopralluogo gratis, senza impegno.</li>
+    <li><strong>Sai quanto spendi</strong>Preventivo gratuito. Decidi con calma.</li>
+    <li><strong>Puliamo</strong>Nei giorni scelti insieme.</li>
+  </ol>
 </section>
 
-<section class="sezione" id="domande">
-  <div class="wrap due">
-    <div class="titolo">
-      <h2>Domande che mi fanno spesso</h2>
-    </div>
-    <div class="faq">
-      <details name="faq"><summary>Quanto costa il sopralluogo?</summary><p>Niente. Sopralluogo e preventivo sono gratuiti e senza impegno.</p></details>
-      <details name="faq"><summary>Dove lavorate?</summary><p>A Vignola, Marano sul Panaro, Spilamberto, Savignano sul Panaro, Formica e Guiglia. Se sei poco più in là, chiedi lo stesso.</p></details>
-      <details name="faq"><summary>Venite anche nel weekend?</summary><p>Per i B&amp;B sì, anche sabato e domenica.</p></details>
-      <details name="faq"><summary>Fate anche un intervento una volta sola?</summary><p>Sì, sgrossi e pulizie grandi si fanno anche senza un appuntamento fisso.</p></details>
-      <details name="faq"><summary>In quanto tempo rispondi?</summary><p>Entro 24 ore. Se hai fretta chiamami al <a href="tel:+393343021685">334 302 1685</a>.</p></details>
-    </div>
-  </div>
+<section class="paesi">
+  <h2>Dove sei?</h2>
+  <ul>
+    <li><a href="#richiesta" data-paese="Vignola">Vignola</a></li>
+    <li><a href="#richiesta" data-paese="Marano sul Panaro">Marano sul Panaro</a></li>
+    <li><a href="#richiesta" data-paese="Spilamberto">Spilamberto</a></li>
+    <li><a href="#richiesta" data-paese="Savignano sul Panaro">Savignano sul Panaro</a></li>
+    <li><a href="#richiesta" data-paese="Formica">Formica</a></li>
+    <li><a href="#richiesta" data-paese="Guiglia">Guiglia</a></li>
+  </ul>
+  <p>Tocca il tuo paese. Sei poco più in là? Chiedi lo stesso.</p>
 </section>
 
-<section class="sezione" id="preventivo">
-  <div class="wrap due">
-    <div class="titolo">
-      <h2>Scrivimi cosa c'è da pulire</h2>
-      <p>Ci vuole meno di un minuto. Il preventivo è gratis e ti rispondo entro 24 ore.</p>
-      <ul class="contatti">
-        <li><a href="tel:+393343021685"><strong>334 302 1685</strong>Chiamami</a></li>
-        <li><a href="https://wa.me/393343021685?text=Ciao%20Giusy%2C%20vorrei%20un%20preventivo%20per%20le%20pulizie." target="_blank" rel="noopener"><strong>WhatsApp</strong>Scrivimi un messaggio</a></li>
-        <li><a href="mailto:battagliagiusy74@yahoo.it"><strong>battagliagiusy74@yahoo.it</strong>Mandami un'email</a></li>
-      </ul>
-    </div>
-
-    <div class="modulo carta">
-      <form id="modulo" action="https://formsubmit.co/battagliagiusy74@yahoo.it" method="POST">
-        <input type="hidden" name="_subject" value="Richiesta dal sito Clean System">
-        <input type="hidden" name="_template" value="table">
-        <input type="text" name="_honey" class="trappola" tabindex="-1" autocomplete="off" aria-hidden="true">
-
-        <div class="solo-js">
-          <p class="passo-n" id="passo-n" aria-live="polite">Passo 1 di 2</p>
-          <div class="linea-passi" aria-hidden="true"><span id="linea"></span></div>
-        </div>
-
-        <fieldset id="passo1">
-          <legend>Cosa c'è da pulire?<small>Un tocco e vai avanti.</small></legend>
-          <div class="scelte">
-            <label><input type="radio" name="Cosa pulire" value="Condominio" required><span>Condominio</span></label>
-            <label><input type="radio" name="Cosa pulire" value="B&amp;B"><span>B&amp;B o casa vacanze</span></label>
-            <label><input type="radio" name="Cosa pulire" value="Ufficio"><span>Ufficio</span></label>
-            <label><input type="radio" name="Cosa pulire" value="Sgrosso"><span>Sgrosso dopo lavori</span></label>
-            <label><input type="radio" name="Cosa pulire" value="Pulizia grande"><span>Pulizia grande</span></label>
-            <label><input type="radio" name="Cosa pulire" value="Altro"><span>Altro</span></label>
-          </div>
-          <div class="piede-passo solo-js"><button type="button" class="btn btn-vuoto" id="vai">Avanti <span aria-hidden="true">→</span></button></div>
-        </fieldset>
-
-        <fieldset id="passo2">
-          <legend>Dove ti richiamo?</legend>
-          <label class="campo">Nome<input type="text" name="Nome" autocomplete="name" required></label>
-          <label class="campo">Telefono<input type="tel" name="Telefono" autocomplete="tel" inputmode="tel" pattern="[0-9 +\(\)\.\-]{8,20}" title="Scrivi un numero di telefono completo" required></label>
-          <label class="campo">Paese
-            <select name="Paese" required>
-              <option value="">Scegli</option>
-              <option>Vignola</option><option>Marano sul Panaro</option><option>Spilamberto</option><option>Savignano sul Panaro</option><option>Formica</option><option>Guiglia</option><option>Altro comune</option>
-            </select>
-          </label>
-          <label class="campo">Due righe sul lavoro, se vuoi<textarea name="Messaggio" rows="2"></textarea></label>
-          <label class="consenso"><input type="checkbox" name="Privacy" value="accettata" required><span>Ho letto l'<a href="privacy.html" target="_blank">informativa privacy</a></span></label>
-          <div class="piede-passo">
-            <button type="button" class="indietro solo-js" id="indietro">Indietro</button>
-            <button type="submit" class="btn btn-primo" id="invia">Invia la richiesta</button>
-          </div>
-        </fieldset>
-        <p class="errore" id="errore" role="alert"></p>
-      </form>
-      <div class="esito" id="esito" role="status" tabindex="-1" hidden></div>
-    </div>
-  </div>
+<section class="finale">
+  <h2>Hai fretta?</h2>
+  <a class="numero" href="tel:+393343021685">334 302 1685</a>
+  <p><a href="#richiesta">Fatti richiamare</a><a href="https://wa.me/393343021685" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:battagliagiusy74@yahoo.it">battagliagiusy74@yahoo.it</a></p>
 </section>
 </main>
 
 <footer class="piede">
-  <div class="wrap piede-in">
-    <div>
-      <p class="piede-nome">Clean System</p>
-      <p>Impresa di pulizie. Marano sul Panaro (MO).</p>
-    </div>
-    <div>
-      <p><a href="tel:+393343021685">334 302 1685</a></p>
-      <p><a href="mailto:battagliagiusy74@yahoo.it">battagliagiusy74@yahoo.it</a></p>
-    </div>
-    <div>
-      <p>P.IVA 04177000363</p>
-      <p><a href="privacy.html">Privacy e cookie</a></p>
-      <p>Sito creato da <a href="https://alessiotamburini.it" target="_blank" rel="noopener">Alessio Tamburini</a></p>
-    </div>
-  </div>
+  <p>Clean System, impresa di pulizie. Marano sul Panaro (MO).</p>
+  <p>P.IVA 04177000363 · <a href="privacy.html">Privacy e cookie</a></p>
+  <p>Sito creato da <a href="https://alessiotamburini.it" target="_blank" rel="noopener">Alessio Tamburini</a></p>
 </footer>
 
-<nav class="barra glass" id="barra" aria-label="Contatti rapidi">
-  <a class="btn btn-primo" href="#preventivo">Preventivo gratis</a>
-  <a class="btn btn-vuoto" href="tel:+393343021685">Chiama</a>
+<nav class="barra" id="barra" aria-label="Contatti rapidi">
+  <a href="tel:+393343021685">Chiama</a>
+  <a href="#richiesta">Fatti richiamare</a>
 </nav>
 
-<script src="js/main.js?v=5"></script>
+<script src="js/main.js?v=6"></script>
 </body>
 </html>
