@@ -16,7 +16,7 @@
   function misura(sel) {
     const stile = getComputedStyle(sel);
     righello.font = `700 ${stile.fontSize} ${stile.fontFamily}`;
-    sel.style.width = `${righello.measureText(sel.options[sel.selectedIndex].text).width + 52}px`;
+    sel.style.width = `${righello.measureText(sel.options[sel.selectedIndex].text).width + 68}px`;
   }
   const misuraTutte = () => $$('.frase select').forEach(misura);
 
