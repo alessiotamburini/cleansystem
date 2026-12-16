@@ -23,19 +23,21 @@ h2{font-size:clamp(2.6rem,1.4rem + 5vw,6rem)}
 .salta{position:absolute;left:-9999px}
 .salta:focus{left:1rem;top:1rem;z-index:99;background:#fff;padding:.6rem 1rem}
 
-.testa{position:absolute;inset:0 0 auto;z-index:5;display:flex;align-items:center;gap:1.5rem;padding:1.2rem var(--lato);color:var(--bianco);border-bottom:1px solid #ffffff26}
+.testa{position:absolute;inset:0 0 auto;z-index:5;display:flex;align-items:center;gap:1.5rem;padding:1.2rem var(--lato);color:var(--notte);border-bottom:1px solid #14260b1f}
 .marchio img{width:104px}
 .testa p{font-size:.85rem;line-height:1.35;opacity:.75;margin-right:auto}
-.chiama{text-decoration:none;font:400 clamp(1.35rem,1rem + 1.4vw,2.1rem)/1 var(--titoli);text-align:right;color:var(--lime);white-space:nowrap}
-.chiama small{display:block;font:500 .75rem var(--testo);color:var(--bianco);margin-bottom:.3rem}
+.chiama{text-decoration:none;font:400 clamp(1.35rem,1rem + 1.4vw,2.1rem)/1 var(--titoli);text-align:right;color:var(--verde);white-space:nowrap}
+.chiama small{display:block;font:500 .75rem var(--testo);color:var(--notte);margin-bottom:.3rem}
 
 /* apertura */
-.apertura{background:var(--notte);color:var(--bianco);padding:clamp(8.5rem,7rem + 5vw,11rem) var(--lato) clamp(3rem,6vw,5rem);display:grid;grid-template-columns:1.1fr .9fr;grid-template-areas:"titolo modulo" "sotto modulo";grid-template-rows:auto 1fr;column-gap:clamp(2rem,5vw,5rem);align-content:center;align-items:start;min-height:min(100svh,60rem)}
+.apertura{background:linear-gradient(160deg,#eef7df,var(--bianco) 55%,#e4f4f3);color:var(--notte);padding:clamp(8.5rem,7rem + 5vw,11rem) var(--lato) clamp(3rem,6vw,5rem);display:grid;grid-template-columns:1.1fr .9fr;grid-template-areas:"titolo modulo" "sotto modulo";grid-template-rows:auto 1fr;column-gap:clamp(2rem,5vw,5rem);align-content:center;align-items:start;min-height:min(100svh,60rem)}
 .lavata{grid-area:titolo;font-size:clamp(3.4rem,6vw,7.6rem);line-height:1.04;position:relative}
-.lavata span{display:block;position:relative;width:fit-content}
+.lavata span{display:block;position:relative;width:fit-content;isolation:isolate}
 .lime{color:var(--lime)}
 .sotto{grid-area:sotto;margin-top:1.8rem;max-width:28rem;opacity:.9}
-.sotto strong{color:var(--lime);font-weight:600}
+.sotto strong{color:var(--verde);font-weight:700}
+.apertura .lime{color:var(--verde)}
+.apertura .lime::before{content:"";position:absolute;z-index:-1;left:-.06em;right:-.06em;bottom:.04em;height:.34em;background:var(--lime)}
 /* la passata di tergivetro sul titolo */
 .js .lavata span{animation:passata 1.1s cubic-bezier(.7,0,.25,1) both}
 .js .lavata span::after{content:"";position:absolute;top:-4%;bottom:-4%;left:0;width:10px;background:var(--acqua);box-shadow:-14px 0 24px 6px #bfe6e455;opacity:0;animation:lama 1.1s cubic-bezier(.7,0,.25,1) both}
@@ -45,7 +47,7 @@ h2{font-size:clamp(2.6rem,1.4rem + 5vw,6rem)}
 @keyframes lama{0%{left:0;opacity:1}85%{opacity:1}100%{left:100%;opacity:0}}
 
 /* la frase da completare */
-.richiesta{grid-area:modulo;align-self:center;background:var(--bianco);color:var(--notte);padding:clamp(1.4rem,3vw,2.6rem);scroll-margin-top:1rem}
+.richiesta{grid-area:modulo;align-self:center;background:#fff;color:var(--notte);padding:clamp(1.4rem,3vw,2.6rem);border:2px solid var(--notte);box-shadow:12px 12px 0 var(--lime);scroll-margin-top:1rem}
 .richiesta h2{font-size:clamp(1.6rem,1.2rem + 1.2vw,2.3rem);margin-bottom:1.2rem}
 .frase{font-size:clamp(1.15rem,1rem + .55vw,1.5rem);line-height:2.5;font-weight:500}
 .frase input,.frase select{height:2.1em;max-width:100%;border:0;border-bottom:3px solid var(--verde);border-radius:0;background:#e9f3d6;padding:0 .45rem;font-weight:700;color:var(--verde)}
